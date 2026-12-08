@@ -15,15 +15,18 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html">
-        <svg class="brand__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-          <circle cx="18" cy="18" r="16.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle>
-          <path d="M18 8.5v19M8.5 18h19M11.2 11.2l13.6 13.6M24.8 11.2L11.2 24.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
-        </svg>
-        <span class="brand__text">
-          <span class="brand__name">Raterra</span>
-          <span class="brand__tag">The Art of Rattan</span>
-        </span>
-      </a>
+
+    <img
+        src="assets/images/logo-raterra.png"
+        class="brand__mark"
+        alt="Logo Raterra">
+
+    <span class="brand__text">
+        <span class="brand__name">Raterra</span>
+        <span class="brand__tag">The Art of Rattan</span>
+    </span>
+
+</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
         <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
         <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -31,7 +34,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
         <ul class="site-nav__list">
           <li><a href="index.html">Beranda</a></li>
-          <li><a href="index.html#koleksi">Koleksi</a></li>
+          <li><a href="koleksi.html">Koleksi</a></li>
           <li><a href="tentang-kami.html" aria-current="page">Tentang Kami</a></li>
           <li><a href="faq.html">FAQ</a></li>
         </ul>
@@ -260,46 +263,52 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="brand brand--footer" href="index.html">
-            <svg class="brand__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-              <circle cx="18" cy="18" r="16.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle>
-              <path d="M18 8.5v19M8.5 18h19M11.2 11.2l13.6 13.6M24.8 11.2L11.2 24.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
-            </svg>
-            <span class="brand__text">
-              <span class="brand__name">Ratatia Rattan Handmade (Raterra)</span>
-              <span class="brand__tag">The Art of Rattan</span>
-            </span>
-          </a>
-          <p class="footer__desc">UMKM kerajinan dan furnitur rotan handmade dari Pekanbaru, Riau, Indonesia. Menghadirkan kehangatan alami untuk hunian Anda.</p>
-        </div>
-        <nav aria-label="Navigasi footer">
-          <p class="footer__label">NAVIGASI</p>
-          <ul class="footer__list">
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="index.html#koleksi">Koleksi Produk</a></li>
-            <li><a href="tentang-kami.html">Tentang Kami</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-          </ul>
-        </nav>
-        <div>
-          <p class="footer__label">KONTAK &amp; MEDIA SOSIAL RESMI</p>
-          <ul class="footer__contact">
-            <li>Workshop: Pekanbaru, Riau, Indonesia</li>
-            <li>WhatsApp: [Placeholder Nomor WhatsApp Resmi Raterra]</li>
-            <li>Instagram: [Placeholder Akun Instagram Resmi Raterra]</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2026 Ratatia Rattan Handmade (Raterra). Hak cipta dilindungi.</p>
-        <p>Pekanbaru, Riau, Indonesia</p>
-      </div>
-    </div>
-  </footer>
+  
+<ul class="footer__contact">
+
+    <li>
+        Workshop: Pekanbaru, Riau, Indonesia
+    </li>
+
+    <li>
+        WhatsApp:
+        <a href="https://wa.me/?text=Halo%20Raterra"
+           data-wa
+           target="_blank"
+           rel="noopener noreferrer">
+            Hubungi Admin Raterra
+        </a>
+    </li>
+
+    <li>
+        Instagram:
+        <a href="https://www.instagram.com/madeby.raterra/"
+           target="_blank"
+           rel="noopener noreferrer">
+            @madeby.raterra
+        </a>
+    </li>
+
+    <li>
+        Facebook:
+        <a href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+            Ratatia Rattan Handmade
+        </a>
+    </li>
+
+    <li>
+        TikTok:
+        <a href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+            Raterra
+        </a>
+    </li>
+
+</ul>
+
 
   <script src="assets/js/main.js" defer></script>
 </body>
