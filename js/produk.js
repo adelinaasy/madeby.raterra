@@ -545,4 +545,372 @@ function rtContact(name=''){const message=name?`Halo Raterra, saya tertarik deng
 function rtCard(p) {
     return `<article class="rt-card"><a href="detail-produk.html?id=${encodeURIComponent(p.id)}"><img src="${rtImg(p.image)}" alt="${p.ilustrasi ? 'Ilustrasi ' : ''}${p.name}" loading="lazy"></a><div class="rt-card-body"><p class="rt-eyebrow">${p.category}</p><h3>${p.name}</h3><p>${p.description}</p><p><strong>Rp${p.priceNormal.toLocaleString('id-ID')}</strong> <small>(harga katalog; konfirmasi admin)</small></p>${p.ilustrasi ? '<p class="rt-note">Ilustrasi desain</p>' : ''}<div class="rt-card-actions"><a href="#" data-contact="${p.id}">Konsultasi harga via WA</a><a href="detail-produk.html?id=${encodeURIComponent(p.id)}">Lihat Detail →</a></div></div></article>`;
 }
-function rtInitShell(){document.getElementById('raterra-header').innerHTML=`<div class="rt-header"><nav class="rt-nav" aria-label="Navigasi utama"><a class="rt-brand" href="index.html"><img src="assets/images/logo-raterra.png" alt=""><span><strong>Raterra</strong><em>The Art of Rattan</em></span></a><button class="rt-menu" aria-expanded="false" aria-controls="rt-nav-links">☰ Menu</button><div class="rt-links" id="rt-nav-links"><a href="index.html">Beranda</a><a href="koleksi.html" class="active" aria-current="page">Koleksi</a><a href="tentang-kami.html">Tentang Kami</a><a href="faq.html">FAQ</a></div><button class="rt-btn" data-contact="">Konsultasi via WhatsApp</button></nav></div>`;document.getElementById('raterra-footer').innerHTML=`<div class="rt-footer"><div class="rt-footer-inner"><div class="rt-footer-grid"><div><h3>Raterra</h3><p><em>The Art of Rattan</em></p><p>UMKM kerajinan dan furnitur rotan handmade dari Pekanbaru, Riau, Indonesia.</p></div><div><h4>Navigasi</h4><a href="index.html">Beranda</a><a href="koleksi.html">Koleksi Produk</a><a href="tentang-kami.html">Tentang Kami</a><a href="faq.html">FAQ</a></div><div><h4>Kontak & Media Sosial</h4><p>Pekanbaru, Riau, Indonesia</p><a href="https://www.instagram.com/madeby.raterra/" target="_blank" rel="noopener noreferrer">Instagram: @madeby.raterra</a><a href="#" data-contact="">WhatsApp Raterra</a></div></div><small>© 2026 Ratatia Rattan Handmade (Raterra).</small></div></div>`;document.body.insertAdjacentHTML('beforeend',`<dialog id="rt-contact-dialog"><h2>Konsultasi via WhatsApp</h2><p>Nomor resmi admin belum diatur. Berikut contoh pesan konsultasi.</p><textarea readonly aria-label="Contoh pesan"></textarea><form method="dialog"><button class="rt-btn">Tutup</button></form></dialog>`);const menu=document.querySelector('.rt-menu');menu.addEventListener('click',()=>{const open=document.querySelector('.rt-links').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});document.addEventListener('click',e=>{const a=e.target.closest('[data-contact]');if(!a)return;e.preventDefault();rtContact(RATERRA_PRODUCTS.find(p=>p.id===a.dataset.contact)?.name||'');});}
+
+function rtInitShell() {
+    const isDetailPage = window.location.pathname
+    .endsWith('detail-produk.html');
+
+    // ==========================================
+    // HEADER RATERRA
+    // ==========================================
+
+    document.getElementById('raterra-header').innerHTML = `
+
+        <header class="site-header">
+
+            <div class="container site-header__inner">
+
+                <a class="brand" href="index.html">
+
+    <img
+        src="assets/images/logo-raterra.png"
+        class="brand__mark"
+        alt="Logo Raterra">
+
+    <span class="brand__text">
+        <span class="brand__name">Raterra</span>
+        <span class="brand__tag">The Art of Rattan</span>
+    </span>
+
+</a>
+
+
+                <button class="nav-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-nav"
+                    aria-label="Buka menu">
+
+                    <svg class="icon nav-toggle__open"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M4 6h16"></path>
+                        <path d="M4 12h16"></path>
+                        <path d="M4 18h16"></path>
+
+                    </svg>
+
+                    <svg class="icon nav-toggle__close"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+
+                    </svg>
+
+                </button>
+
+
+                <nav class="site-nav"
+                    id="site-nav"
+                    aria-label="Navigasi utama">
+
+                    <ul class="site-nav__list">
+
+                        <li>
+                            <a href="index.html">
+                                Beranda
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="koleksi.html"
+                                class="active"
+                                aria-current="page">
+                                Koleksi
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tentang-kami.html">
+                                Tentang Kami
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="faq.html">
+                                FAQ
+                            </a>
+                        </li>
+
+                    </ul>
+
+
+                    <a class="btn btn--primary site-nav__cta"
+                        href="#"
+                        data-contact="">
+
+                        <svg class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path
+                                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z">
+                            </path>
+
+                        </svg>
+
+                        Konsultasi via WhatsApp
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </header>
+
+    `;
+
+
+// HEADER KHUSUS HALAMAN DETAIL PRODUK
+
+// Hilangkan header pada halaman Detail Produk
+if (isDetailPage) {
+    document.getElementById('raterra-header').innerHTML = '';
+}
+
+    // ==========================================
+    // FOOTER RATERRA
+    // ==========================================
+
+    
+document.getElementById('raterra-footer').innerHTML = `
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <!-- IDENTITAS RATERRA -->
+                <div class="footer__brand">
+
+                    <a class="brand brand--footer" href="index.html">
+
+                        <img
+                            src="assets/images/logo-raterra.png"
+                            class="brand__mark"
+                            alt="Logo Raterra">
+
+                        <span class="brand__text">
+                            <span class="brand__name">Raterra</span>
+                            <span class="brand__tag">The Art of Rattan</span>
+                        </span>
+
+                    </a>
+
+                    <p class="footer__desc">
+                        Ratatia Rattan Handmade (Raterra) merupakan
+                        UMKM asal Pekanbaru yang menghadirkan berbagai
+                        pilihan furnitur dan kerajinan rotan handmade
+                        dengan sentuhan natural, estetik, dan berkarakter.
+                    </p>
+
+                </div>
+
+
+                <!-- NAVIGASI -->
+                <nav aria-label="Navigasi footer">
+
+                    <p class="footer__label">NAVIGASI</p>
+
+                    <ul class="footer__list">
+
+                        <li>
+                            <a href="index.html">Beranda</a>
+                        </li>
+
+                        <li>
+                            <a href="koleksi.html">Koleksi Produk</a>
+                        </li>
+
+                        <li>
+                            <a href="tentang-kami.html">Tentang Kami</a>
+                        </li>
+
+                        <li>
+                            <a href="faq.html">FAQ</a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                <!-- KONTAK DAN MEDIA SOSIAL -->
+                <div>
+
+                    <p class="footer__label">
+                        KONTAK &amp; MEDIA SOSIAL
+                    </p>
+
+                    <ul class="footer__contact">
+
+                        <li>
+                            Workshop: Pekanbaru, Riau, Indonesia
+                        </li>
+
+                        <li>
+                            WhatsApp:
+                            <a href="#" data-contact="">
+                                Hubungi Admin Raterra
+                            </a>
+                        </li>
+
+                        <li>
+                            Instagram:
+                            <a href="https://www.instagram.com/madeby.raterra/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                @madeby.raterra
+                            </a>
+                        </li>
+
+                        <li>
+                            Facebook:
+                            <span>Ratatia Rattan Handmade</span>
+                        </li>
+
+                        <li>
+                            TikTok:
+                            <span>Raterra</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+            <div class="footer__bottom">
+
+                <p>
+                    © 2026 Ratatia Rattan Handmade (Raterra).
+                    Hak cipta dilindungi.
+                </p>
+
+                <p>Pekanbaru, Riau, Indonesia</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+`;
+// Hilangkan footer khusus halaman Detail Produk
+if (isDetailPage) {
+    document.getElementById('raterra-footer').innerHTML = '';
+    document.getElementById('raterra-footer').style.display = 'none';
+}
+
+
+    // ==========================================
+    // DIALOG KONSULTASI WHATSAPP
+    // ==========================================
+
+    document.body.insertAdjacentHTML('beforeend', `
+
+        <dialog id="rt-contact-dialog">
+
+            <h2>Konsultasi via WhatsApp</h2>
+
+            <p>
+                Nomor resmi admin belum diatur.
+                Berikut contoh pesan konsultasi.
+            </p>
+
+            <textarea
+                readonly
+                aria-label="Contoh pesan">
+            </textarea>
+
+            <form method="dialog">
+
+                <button class="rt-btn">
+                    Tutup
+                </button>
+
+            </form>
+
+        </dialog>
+
+    `);
+
+
+    // ==========================================
+    // NAVIGASI MOBILE
+    // ==========================================
+
+    const menu = document.querySelector('.nav-toggle');
+
+    const nav = document.getElementById('site-nav');
+
+
+    if (menu && nav) {
+
+        menu.addEventListener('click', () => {
+
+            const open =
+                menu.getAttribute('aria-expanded') !== 'true';
+
+            menu.setAttribute(
+                'aria-expanded',
+                String(open)
+            );
+
+            nav.classList.toggle('open', open);
+
+            nav.classList.toggle('is-open', open);
+
+            menu.setAttribute(
+                'aria-label',
+                open ? 'Tutup menu' : 'Buka menu'
+            );
+
+        });
+
+    }
+
+
+    // ==========================================
+    // EVENT KONSULTASI WHATSAPP
+    // ==========================================
+
+    document.addEventListener('click', e => {
+
+        const a = e.target.closest('[data-contact]');
+
+        if (!a) return;
+
+        e.preventDefault();
+
+        const product = RATERRA_PRODUCTS.find(
+            p => p.id === a.dataset.contact
+        );
+
+        rtContact(product?.name || '');
+
+    });
+
+}

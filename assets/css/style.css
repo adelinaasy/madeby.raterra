@@ -1376,3 +1376,105 @@ textarea:-webkit-autofill {
     transform: none;
   }
 }
+
+
+/* ==========================================
+   FOOTER RATERRA
+   ========================================== */
+
+.site-footer {
+    background-color: #3E4A2C;
+    color: #F3ECDA;
+    padding: 48px 0 20px;
+}
+
+.site-footer .brand--footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.site-footer .brand__mark {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.site-footer .brand__name {
+    color: #F3ECDA;
+    font-size: 28px;
+}
+
+.site-footer .brand__tag {
+    color: #F3ECDA;
+}
+
+.site-footer .footer__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1.2fr;
+    gap: 40px;
+}
+
+.site-footer .footer__desc {
+    margin-top: 18px;
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.site-footer .footer__label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.site-footer .footer__list,
+.site-footer .footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer .footer__list li,
+.site-footer .footer__contact li {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.site-footer a {
+    color: #F3ECDA;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #C08A45;
+}
+
+.site-footer .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid rgba(243, 236, 218, 0.25);
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .site-footer .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .site-footer .footer__bottom {
+        flex-direction: column;
+    }
+}
+
