@@ -547,152 +547,54 @@ function rtCard(p) {
 }
 
 function rtInitShell() {
-    const isDetailPage = window.location.pathname
-    .endsWith('detail-produk.html');
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const isDetailPage = page === 'detail-produk.html';
+    const currentAttr = (href) => {
+        if (href === 'koleksi.html' && (page === 'koleksi.html' || isDetailPage)) {
+            return ' aria-current="page"';
+        }
+        return page === href ? ' aria-current="page"' : '';
+    };
 
-    // ==========================================
-    // HEADER RATERRA
-    // ==========================================
-
-    document.getElementById('raterra-header').innerHTML = `
-
+    const headerEl = document.getElementById('raterra-header');
+    if (headerEl) {
+        headerEl.innerHTML = `
         <header class="site-header">
-
             <div class="container site-header__inner">
-
                 <a class="brand" href="index.html">
-
-    <img
-        src="assets/images/logo-raterra.png"
-        class="brand__mark"
-        alt="Logo Raterra">
-
-    <span class="brand__text">
-        <span class="brand__name">Raterra</span>
-        <span class="brand__tag">The Art of Rattan</span>
-    </span>
-
-</a>
-
-
-                <button class="nav-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="site-nav"
-                    aria-label="Buka menu">
-
-                    <svg class="icon nav-toggle__open"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true">
-
-                        <path d="M4 6h16"></path>
-                        <path d="M4 12h16"></path>
-                        <path d="M4 18h16"></path>
-
-                    </svg>
-
-                    <svg class="icon nav-toggle__close"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true">
-
-                        <path d="M18 6 6 18"></path>
-                        <path d="m6 6 12 12"></path>
-
-                    </svg>
-
+                    <img src="assets/images/logo-raterra.png" class="brand__mark" alt="Logo Raterra">
+                    <span class="brand__text">
+                        <span class="brand__name">Raterra</span>
+                        <span class="brand__tag">The Art of Rattan</span>
+                    </span>
+                </a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+                    <svg class="icon nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
+                    <svg class="icon nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
                 </button>
-
-
-                <nav class="site-nav"
-                    id="site-nav"
-                    aria-label="Navigasi utama">
-
+                <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
                     <ul class="site-nav__list">
-
-                        <li>
-                            <a href="index.html">
-                                Beranda
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="koleksi.html"
-                                class="active"
-                                aria-current="page">
-                                Koleksi
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="tentang-kami.html">
-                                Tentang Kami
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="faq.html">
-                                FAQ
-                            </a>
-                        </li>
-
+                        <li><a href="index.html"${currentAttr('index.html')}>Beranda</a></li>
+                        <li><a href="koleksi.html"${currentAttr('koleksi.html')}>Koleksi</a></li>
+                        <li><a href="tentang-kami.html"${currentAttr('tentang-kami.html')}>Tentang Kami</a></li>
+                        <li><a href="faq.html"${currentAttr('faq.html')}>FAQ</a></li>
                     </ul>
-
-
-                    <a class="btn btn--primary site-nav__cta"
-                        href="#"
-                        data-contact="">
-
-                        <svg class="icon"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true">
-
-                            <path
-                                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z">
-                            </path>
-
-                        </svg>
-
+                    <a class="btn btn--primary site-nav__cta" href="#" data-contact="">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                         Konsultasi via WhatsApp
-
                     </a>
-
                 </nav>
-
             </div>
-
-        </header>
-
-    `;
-
-
-// HEADER KHUSUS HALAMAN DETAIL PRODUK
-
-// Hilangkan header pada halaman Detail Produk
-if (isDetailPage) {
-    document.getElementById('raterra-header').innerHTML = '';
-}
+        </header>`;
+    }
 
     // ==========================================
     // FOOTER RATERRA
     // ==========================================
 
     
-document.getElementById('raterra-footer').innerHTML = `
+    const footerEl = document.getElementById('raterra-footer');
+    if (footerEl) footerEl.innerHTML = `
 
     <footer class="site-footer">
 
@@ -818,11 +720,6 @@ document.getElementById('raterra-footer').innerHTML = `
     </footer>
 
 `;
-// Hilangkan footer khusus halaman Detail Produk
-if (isDetailPage) {
-    document.getElementById('raterra-footer').innerHTML = '';
-    document.getElementById('raterra-footer').style.display = 'none';
-}
 
 
     // ==========================================
