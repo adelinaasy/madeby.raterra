@@ -10,6 +10,237 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* =========================================================
+       RESPONSIVE OVERRIDES (Tanpa mengubah tampilan desktop asli)
+       ========================================================= */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+    }
+
+    /* Tablet & Mobile (< 960px) */
+    @media (max-width: 960px) {
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .site-header__inner {
+        position: relative;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .nav-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        margin-left: auto;
+        cursor: pointer;
+      }
+
+      .nav-toggle__close {
+        display: none;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle__open {
+        display: none;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle__close {
+        display: block;
+      }
+
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1rem 0 1.25rem;
+        border-top: 1px solid rgba(60, 74, 46, 0.14);
+      }
+
+      .site-nav.is-open,
+      .site-nav[data-open="true"] {
+        display: flex !important;
+      }
+
+      .site-nav__list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        width: 100%;
+      }
+
+      .site-nav__list li,
+      .site-nav__list a {
+        display: block;
+        width: 100%;
+      }
+
+      .site-nav__list a {
+        padding: 0.6rem 0.25rem;
+      }
+
+      .site-nav__cta {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* FAQ Layout: Sidebar menjadi filter horizontal di atas daftar */
+      .faq-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.5rem;
+      }
+
+      .faq-sidebar {
+        position: static !important;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .faq-filters {
+        display: flex;
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .faq-filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .faq-filter {
+        flex: 0 0 auto;
+        width: auto !important;
+        white-space: nowrap;
+      }
+
+      .faq-list {
+        min-width: 0;
+        width: 100%;
+      }
+
+      /* Bagian "Masih Ada yang Ingin Ditanyakan?" */
+      .split,
+      .ask-block {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.75rem;
+      }
+
+      /* Footer Tablet */
+      .footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 2rem;
+      }
+
+      .footer__brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile (< 600px) */
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .section {
+        padding-block: 2.5rem;
+      }
+
+      .brand__mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand__name {
+        font-size: 1.15rem;
+      }
+
+      .brand__tag {
+        font-size: 0.78rem;
+      }
+
+      .faq-hero h1 {
+        font-size: clamp(1.65rem, 7vw, 2.2rem);
+        line-height: 1.25;
+      }
+
+      .search,
+      .search__input {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .search__input,
+      .form-field input,
+      .form-field textarea {
+        font-size: 16px; /* Mencegah auto-zoom di iOS Safari */
+      }
+
+      .accordion__trigger {
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        text-align: left;
+      }
+
+      .accordion__trigger span {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .accordion__chevron {
+        flex-shrink: 0;
+      }
+
+      .accordion__content {
+        padding: 0.85rem 1rem 1rem;
+      }
+
+      .ask-block .btn,
+      .consult-card .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .consult-card {
+        padding: 1.25rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.75rem;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -382,5 +613,31 @@
   </footer>
 
   <script src="assets/js/main.js" defer></script>
+  <script>
+    // Pastikan tombol menu mobile berfungsi sinkron dengan class .is-open & aria-expanded
+    window.addEventListener("DOMContentLoaded", function () {
+      var toggle = document.querySelector(".nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (!toggle || !nav) return;
+
+      var observer = new MutationObserver(function () {
+        var expanded = toggle.getAttribute("aria-expanded") === "true";
+        nav.classList.toggle("is-open", expanded);
+      });
+      observer.observe(toggle, { attributes: true, attributeFilter: ["aria-expanded"] });
+
+      // Fallback jika main.js belum meng-handle klik pada .nav-toggle
+      setTimeout(function () {
+        toggle.addEventListener("click", function () {
+          requestAnimationFrame(function () {
+            var expanded = toggle.getAttribute("aria-expanded") === "true";
+            if (expanded === nav.classList.contains("is-open")) return;
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            nav.classList.toggle("is-open", !expanded);
+          });
+        });
+      }, 0);
+    });
+  </script>
 </body>
 </html>
